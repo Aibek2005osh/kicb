@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${formTitle} + ' - User Phone App'">Форма</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<canvas id="sakura-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a th:href="@{/}" class="navbar-brand"><span>🌸</span> UserPhone App</a>
+        <div class="navbar-links">
+            <a th:href="@{/users}" class="nav-link active">👤 Пользователи</a>
+            <a th:href="@{/phones}" class="nav-link">📞 Телефоны</a>
+        </div>
+    </div>
+</nav>
+
+<div class="main-container">
+    <div style="margin-bottom:1.25rem;font-size:0.875rem;">
+        <a th:href="@{/users}" style="color:#db2777;text-decoration:none;font-weight:700;">← Список пользователей</a>
+    </div>
+
+    <div th:if="${errorMessage}" class="alert alert-danger" style="max-width:560px;">
+        ❌ <span th:text="${errorMessage}"></span>
+    </div>
+
+    <div class="form-card">
+        <div class="form-card-header">
+            <h2 th:text="${formTitle}">Форма</h2>
+        </div>
+
+        <!-- EDIT формасы -->
+        <form th:if="${isEdit}"
+              th:action="@{/users/{id}/edit(id=${userId})}"
+              th:object="${userRequest}" method="post">
+            <div class="form-body">
+                <div class="form-group">
+                    <label class="form-label" for="name">Имя <span class="required">*</span></label>
+                    <input type="text" id="name" th:field="*{name}"
+                           th:class="${#fields.hasErrors('name')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="Пример: Иван Иванов" autocomplete="off">
+                    <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">
+                        ⚠ <span th:errors="*{name}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" th:field="*{email}"
+                           th:class="${#fields.hasErrors('email')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="Пример: ivan@example.com" autocomplete="off">
+                    <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback">
+                        ⚠ <span th:errors="*{email}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="dateOfBirth">Дата рождения</label>
+                    <input type="date" id="dateOfBirth" th:field="*{dateOfBirth}"
+                           th:class="${#fields.hasErrors('dateOfBirth')} ? 'form-control is-invalid' : 'form-control'"
+                           th:max="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}">
+                    <span class="form-hint">Необязательно. Будущая дата не принимается.</span>
+                    <div th:if="${#fields.hasErrors('dateOfBirth')}" class="invalid-feedback">
+                        ⚠ <span th:errors="*{dateOfBirth}"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-footer">
+                <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+                <a th:href="@{/users}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+
+        <!-- CREATE формасы -->
+        <form th:unless="${isEdit}"
+              th:action="@{/users}"
+              th:object="${userRequest}" method="post">
+            <div class="form-body">
+                <div class="form-group">
+                    <label class="form-label" for="name2">Имя <span class="required">*</span></label>
+                    <input type="text" id="name2" th:field="*{name}"
+                           th:class="${#fields.hasErrors('name')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="Пример: Иван Иванов" autocomplete="off">
+                    <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">
+                        ⚠ <span th:errors="*{name}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email2">Email <span class="required">*</span></label>
+                    <input type="email" id="email2" th:field="*{email}"
+                           th:class="${#fields.hasErrors('email')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="Пример: ivan@example.com" autocomplete="off">
+                    <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback">
+                        ⚠ <span th:errors="*{email}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="dateOfBirth2">Дата рождения</label>
+                    <input type="date" id="dateOfBirth2" th:field="*{dateOfBirth}"
+                           th:class="${#fields.hasErrors('dateOfBirth')} ? 'form-control is-invalid' : 'form-control'"
+                           th:max="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}">
+                    <span class="form-hint">Необязательно. Будущая дата не принимается.</span>
+                    <div th:if="${#fields.hasErrors('dateOfBirth')}" class="invalid-feedback">
+                        ⚠ <span th:errors="*{dateOfBirth}"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-footer">
+                <button type="submit" class="btn btn-primary">➕ Добавить</button>
+                <a th:href="@{/users}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    (function(){
+        const c=document.getElementById('sakura-canvas'),ctx=c.getContext('2d');
+        let W=window.innerWidth,H=window.innerHeight;
+        c.width=W;c.height=H;
+        window.addEventListener('resize',()=>{W=window.innerWidth;H=window.innerHeight;c.width=W;c.height=H;});
+        const colors=['rgba(249,168,212,0.75)','rgba(244,114,182,0.70)','rgba(236,72,153,0.55)','rgba(251,207,232,0.80)','rgba(253,242,248,0.85)'];
+        function mk(top){return{x:Math.random()*W,y:top?-20:Math.random()*H,sz:Math.random()*7+5,vy:Math.random()*1.1+0.35,vx:Math.random()*0.7-0.35,rot:Math.random()*Math.PI*2,rs:(Math.random()-0.5)*0.04,sw:Math.random()*0.7+0.3,ss:Math.random()*0.018+0.004,so:Math.random()*Math.PI*2,op:Math.random()*0.4+0.4,cl:colors[Math.floor(Math.random()*colors.length)]};}
+        function draw(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.op;ctx.beginPath();ctx.moveTo(0,-p.sz);ctx.bezierCurveTo(p.sz*.8,-p.sz*.8,p.sz,0,0,p.sz*.6);ctx.bezierCurveTo(-p.sz,0,-p.sz*.8,-p.sz*.8,0,-p.sz);ctx.fillStyle=p.cl;ctx.fill();ctx.restore();}
+        const ps=[];for(let i=0;i<28;i++)ps.push(mk(false));
+        let f=0;
+        (function anim(){ctx.clearRect(0,0,W,H);f++;for(let i=0;i<ps.length;i++){const p=ps[i];p.y+=p.vy;p.x+=p.vx+Math.sin(f*p.ss+p.so)*p.sw;p.rot+=p.rs;if(p.y>H+20||p.x<-50||p.x>W+50){ps[i]=mk(true);ps[i].x=Math.random()*W;}draw(p);}requestAnimationFrame(anim);})();
+    })();
+</script>
+</body>
+</html>

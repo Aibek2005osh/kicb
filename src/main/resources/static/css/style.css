@@ -1,0 +1,798 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+    /* Sakura palette */
+    --primary: #ec4899;
+    --primary-dark: #db2777;
+    --primary-light: rgba(236, 72, 153, 0.12);
+    --primary-glow: rgba(236, 72, 153, 0.20);
+
+    --secondary: #f472b6;
+    --accent: #fb7185;
+    --accent-soft: #fce7f3;
+
+    /* Backgrounds */
+    --bg: linear-gradient(180deg, #fffafc 0%, #fff1f6 100%);
+    --bg-soft: #fff7fb;
+    --bg-2: #fff0f6;
+    --bg-3: #ffe4ee;
+    --card-bg: rgba(255, 255, 255, 0.82);
+    --card-hover: rgba(255, 255, 255, 0.95);
+
+    /* Borders */
+    --border: rgba(236, 72, 153, 0.10);
+    --border-strong: rgba(236, 72, 153, 0.18);
+
+    /* Text */
+    --text: #4a1d33;
+    --text-muted: #8b5a74;
+    --text-soft: #a86d89;
+
+    /* Semantic */
+    --success: #16a34a;
+    --success-light: rgba(22, 163, 74, 0.10);
+
+    --danger: #e11d48;
+    --danger-light: rgba(225, 29, 72, 0.10);
+
+    --warning: #f59e0b;
+    --warning-light: rgba(245, 158, 11, 0.12);
+
+    --info: #0284c7;
+    --info-light: rgba(2, 132, 199, 0.10);
+
+    /* Radius */
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+
+    /* Shadows */
+    --shadow: 0 10px 30px rgba(236, 72, 153, 0.08);
+    --shadow-md: 0 18px 50px rgba(236, 72, 153, 0.12);
+    --shadow-glow: 0 0 0 6px rgba(236, 72, 153, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* Decorative sakura glow */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.55;
+}
+
+body::before {
+    width: 320px;
+    height: 320px;
+    background: rgba(244, 114, 182, 0.18);
+    top: -80px;
+    left: -80px;
+}
+
+body::after {
+    width: 380px;
+    height: 380px;
+    background: rgba(251, 113, 133, 0.16);
+    right: -100px;
+    bottom: -120px;
+}
+
+/* ==========================================
+   Navigation
+   ========================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 250, 252, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.navbar-brand span {
+    font-size: 1.45rem;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    background: var(--bg-2);
+    color: var(--primary-dark);
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, #f9a8d4, #f472b6);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+/* ==========================================
+   Main container
+   ========================================== */
+.main-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+/* ==========================================
+   Page header
+   ========================================== */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.page-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+}
+
+.page-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* ==========================================
+   Buttons
+   ========================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 0.68rem 1.15rem;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+    color: white;
+    box-shadow: 0 10px 24px rgba(236, 72, 153, 0.18);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(236, 72, 153, 0.24);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: var(--primary-dark);
+    border-color: var(--border-strong);
+}
+
+.btn-danger {
+    background: rgba(255, 241, 242, 0.9);
+    color: var(--danger);
+    border: 1px solid rgba(225, 29, 72, 0.12);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-success {
+    background: rgba(240, 253, 244, 0.95);
+    color: var(--success);
+    border: 1px solid rgba(22, 163, 74, 0.12);
+}
+
+.btn-success:hover {
+    background: var(--success);
+    color: white;
+}
+
+.btn-sm {
+    padding: 0.48rem 0.78rem;
+    font-size: 0.78rem;
+}
+
+/* ==========================================
+   Card / Table
+   ========================================== */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+thead {
+    background: linear-gradient(180deg, #fff5f9, #ffedf4);
+    border-bottom: 1px solid var(--border);
+}
+
+thead th {
+    padding: 0.95rem 1rem;
+    text-align: left;
+    font-weight: 800;
+    color: var(--text-soft);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+tbody tr {
+    border-bottom: 1px solid rgba(236, 72, 153, 0.06);
+    transition: all 0.16s ease;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: rgba(255, 244, 248, 0.88);
+}
+
+tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    color: var(--text);
+}
+
+.actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   Empty state
+   ========================================== */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+}
+
+.empty-state-icon {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    color: var(--text);
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+    font-weight: 800;
+}
+
+/* ==========================================
+   Badges
+   ========================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.badge-blue {
+    background: var(--info-light);
+    color: var(--info);
+}
+
+.badge-gray {
+    background: #f7eaf0;
+    color: var(--text-soft);
+}
+
+.badge-green {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.badge-amber {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+.badge-red {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+/* ==========================================
+   Alerts
+   ========================================== */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+    padding: 0.92rem 1.1rem;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow);
+}
+
+.alert-success {
+    background: rgba(240, 253, 244, 0.92);
+    color: var(--success);
+    border-color: rgba(22, 163, 74, 0.12);
+}
+
+.alert-danger {
+    background: rgba(255, 241, 242, 0.92);
+    color: var(--danger);
+    border-color: rgba(225, 29, 72, 0.12);
+}
+
+.alert-warning {
+    background: rgba(255, 251, 235, 0.92);
+    color: var(--warning);
+    border-color: rgba(245, 158, 11, 0.14);
+}
+
+/* ==========================================
+   Form
+   ========================================== */
+.form-card {
+    max-width: 580px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.form-card-header {
+    padding: 1.35rem 1.5rem;
+    background: linear-gradient(180deg, #fff7fb, #fff0f6);
+    border-bottom: 1px solid var(--border);
+}
+
+.form-card-header h2 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.form-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.form-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.form-label .required {
+    color: var(--danger);
+    margin-left: 2px;
+}
+
+.form-control {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 0.78rem 0.95rem;
+    font-size: 0.92rem;
+    outline: none;
+    transition: all 0.18s ease;
+    font-family: inherit;
+}
+
+.form-control::placeholder {
+    color: #c08497;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.08);
+}
+
+.invalid-feedback {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--danger);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.form-hint {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.form-footer {
+    padding: 1rem 1.5rem 1.4rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    background: rgba(255, 247, 251, 0.75);
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   User / Avatar
+   ========================================== */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+    box-shadow: 0 8px 18px rgba(236, 72, 153, 0.18);
+}
+
+.user-name {
+    font-weight: 800;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.user-email {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   Phone number
+   ========================================== */
+.phone-number {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: #fff0f6;
+    border: 1px solid rgba(236, 72, 153, 0.12);
+    padding: 0.3rem 0.58rem;
+    border-radius: 10px;
+    letter-spacing: 0.02em;
+}
+
+/* ==========================================
+   Hero
+   ========================================== */
+.hero {
+    text-align: center;
+    padding: 5rem 1rem 3rem;
+}
+
+.hero-icon {
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.hero p {
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.cards-grid {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.info-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.5rem;
+    text-align: left;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.22s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    background: white;
+    border-color: rgba(236, 72, 153, 0.20);
+    box-shadow: 0 20px 40px rgba(236, 72, 153, 0.12);
+}
+
+.info-card-icon {
+    display: block;
+    font-size: 1.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.info-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 0.45rem;
+    color: var(--text);
+}
+
+.info-card p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.info-card .arrow {
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.86rem;
+}
+
+/* ==========================================
+   Modal
+   ========================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(76, 5, 25, 0.22);
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.6rem;
+    box-shadow: 0 24px 60px rgba(236, 72, 153, 0.16);
+}
+
+.modal-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+}
+
+.modal-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.4rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+@media (max-width: 768px) {
+    .navbar-inner {
+        height: auto;
+        padding-top: 0.9rem;
+        padding-bottom: 0.9rem;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .main-container {
+        padding: 1.4rem 1rem 2rem;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero {
+        padding-top: 3.2rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .form-footer,
+    .modal-actions,
+    .actions-cell {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn,
+    .btn-sm {
+        width: 100%;
+    }
+
+    table {
+        font-size: 0.84rem;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.8rem 0.7rem;
+    }
+}
+/* ==========================================
+   Сакура canvas — z-index fix
+   ========================================== */
+#sakura-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.main-container {
+    position: relative;
+    z-index: 1;
+}

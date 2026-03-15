@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи - User Phone App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<canvas id="sakura-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a th:href="@{/}" class="navbar-brand"><span>🌸</span> UserPhone App</a>
+        <div class="navbar-links">
+            <a th:href="@{/users}" class="nav-link active">👤 Пользователи</a>
+            <a th:href="@{/phones}" class="nav-link">📞 Телефоны</a>
+        </div>
+    </div>
+</nav>
+
+<div class="main-container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">👥 Пользователи</h1>
+            <p class="page-subtitle" th:text="'Всего: ' + ${users.size()} + ' пользователей'"></p>
+        </div>
+        <a th:href="@{/users/new}" class="btn btn-primary">＋ Добавить пользователя</a>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success">
+        ✅ <span th:text="${successMessage}"></span>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger">
+        ❌ <span th:text="${errorMessage}"></span>
+    </div>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table th:if="${!users.isEmpty()}">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Пользователь</th>
+                    <th>Email</th>
+                    <th>Дата рождения</th>
+                    <th>Телефоны</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${users}">
+                    <td><span class="badge badge-gray" th:text="${user.id}"></span></td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar" th:text="${#strings.substring(user.name, 0, 1).toUpperCase()}"></div>
+                            <div class="user-name" th:text="${user.name}"></div>
+                        </div>
+                    </td>
+                    <td><span th:text="${user.email}" style="color:#db2777;"></span></td>
+                    <td>
+                        <span th:if="${user.dateOfBirth != null}" th:text="${#temporals.format(user.dateOfBirth, 'dd.MM.yyyy')}"></span>
+                        <span th:unless="${user.dateOfBirth != null}" style="color:#a86d89;font-style:italic;">Не указана</span>
+                    </td>
+                    <td>
+                        <span th:if="${user.phoneCount > 0}" class="badge badge-blue" th:text="${user.phoneCount} + ' номеров'"></span>
+                        <span th:unless="${user.phoneCount > 0}" class="badge badge-gray">Нет</span>
+                    </td>
+                    <td>
+                        <div class="actions-cell">
+                            <a th:href="@{/phones/new(userId=${user.id})}" class="btn btn-sm btn-success" title="Добавить телефон">📞+</a>
+                            <a th:href="@{/users/{id}/edit(id=${user.id})}" class="btn btn-sm btn-primary" title="Редактировать">✏️</a>
+                            <button class="btn btn-sm btn-danger"
+                                    th:data-id="${user.id}"
+                                    th:data-name="${user.name}"
+                                    onclick="showDeleteModal(this)"
+                                    title="Удалить">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${users.isEmpty()}" class="empty-state">
+                <span class="empty-state-icon">👤</span>
+                <h3>Пользователи отсутствуют</h3>
+                <p>Добавьте первого пользователя</p>
+                <br>
+                <a th:href="@{/users/new}" class="btn btn-primary">＋ Добавить пользователя</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-title">⚠️ Подтвердите удаление</div>
+        <p class="modal-text" id="deleteModalText"></p>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="hideDeleteModal()">Отмена</button>
+            <form id="deleteForm" method="post">
+                <button type="submit" class="btn btn-danger">Удалить</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showDeleteModal(btn) {
+        const id = btn.getAttribute('data-id');
+        const name = btn.getAttribute('data-name');
+        document.getElementById('deleteModalText').textContent =
+            'При удалении пользователя "' + name + '" все его телефоны также будут удалены. Продолжить?';
+        document.getElementById('deleteForm').action = '/users/' + id + '/delete';
+        document.getElementById('deleteModal').classList.add('show');
+    }
+    function hideDeleteModal() {
+        document.getElementById('deleteModal').classList.remove('show');
+    }
+    document.getElementById('deleteModal').addEventListener('click', function(e) {
+        if (e.target === this) hideDeleteModal();
+    });
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(a => {
+            a.style.transition = 'opacity 0.4s';
+            a.style.opacity = '0';
+            setTimeout(() => a.remove(), 400);
+        });
+    }, 4000);
+
+    (function(){
+        const c=document.getElementById('sakura-canvas'),ctx=c.getContext('2d');
+        let W=window.innerWidth,H=window.innerHeight;
+        c.width=W;c.height=H;
+        window.addEventListener('resize',()=>{W=window.innerWidth;H=window.innerHeight;c.width=W;c.height=H;});
+        const colors=['rgba(249,168,212,0.75)','rgba(244,114,182,0.70)','rgba(236,72,153,0.55)','rgba(251,207,232,0.80)','rgba(253,242,248,0.85)'];
+        function mk(top){return{x:Math.random()*W,y:top?-20:Math.random()*H,sz:Math.random()*7+5,vy:Math.random()*1.1+0.35,vx:Math.random()*0.7-0.35,rot:Math.random()*Math.PI*2,rs:(Math.random()-0.5)*0.04,sw:Math.random()*0.7+0.3,ss:Math.random()*0.018+0.004,so:Math.random()*Math.PI*2,op:Math.random()*0.4+0.4,cl:colors[Math.floor(Math.random()*colors.length)]};}
+        function draw(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.op;ctx.beginPath();ctx.moveTo(0,-p.sz);ctx.bezierCurveTo(p.sz*.8,-p.sz*.8,p.sz,0,0,p.sz*.6);ctx.bezierCurveTo(-p.sz,0,-p.sz*.8,-p.sz*.8,0,-p.sz);ctx.fillStyle=p.cl;ctx.fill();ctx.restore();}
+        const ps=[];for(let i=0;i<28;i++)ps.push(mk(false));
+        let f=0;
+        (function anim(){ctx.clearRect(0,0,W,H);f++;for(let i=0;i<ps.length;i++){const p=ps[i];p.y+=p.vy;p.x+=p.vx+Math.sin(f*p.ss+p.so)*p.sw;p.rot+=p.rs;if(p.y>H+20||p.x<-50||p.x>W+50){ps[i]=mk(true);ps[i].x=Math.random()*W;}draw(p);}requestAnimationFrame(anim);})();
+    })();
+</script>
+</body>
+</html>
