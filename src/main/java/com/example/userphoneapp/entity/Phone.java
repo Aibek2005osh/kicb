@@ -18,6 +18,7 @@ public class Phone {
     @Column(name = "phone_number", nullable = false, length = 20)
     private String phoneNumber;
 
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
